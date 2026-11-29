@@ -1,0 +1,28 @@
+Date: 28-11-2026
+
+Duration: 4 hrs
+
+==== Topics Discussed
+
+* Nabeel Parkar suggested using college for exposure and credentials, and going deep into topics on your own.
+* We talked about the cost of self-hosting Git and running CI after Ayush moved his projects from GitHub to link:https://gitlab.com[GitLab^].
+    ** Nabeel suggested a cheap VPS for a self-hosted Git server, with a mirror on GitHub.
+* Nabeel explained how he uses a weekly link:https://docs.gitlab.com/ci/pipelines/merge_trains[merge train^]: PRs are merged into one train branch, and CI runs only on that branch.
+    ** Krishna Gadia questioned whether a weekly cadence is still continuous integration, or closer to waterfall.
+    ** Nabeel mentioned an argument that waterfall suits agentic engineering better than agile, since agile is built around human processes.
+* Krishna shared the history of the GDG Mumbai community, and how GDG MAD started as a spin-off led by Swapnil Borkar and Faiz Malkani.
+* We talked about a recent tech event, where Krishna enjoyed the community interactions and preferred the fireside chats over the full talks.
+* Nabeel talked about his product that connects to any agent over MCP to share artifacts such as docs, specs and prototypes, with comments and reviews.
+    ** He said it launched on Product Hunt on the 17th.
+* Urmil Saini talked about his freelance website work, and Alpesh Bhagwatkar suggested charging separately for new features and planning for maintenance.
+* Alpesh pointed out that most companies ask for DSA in interviews, but security interviews rarely do.
+* We talked about AI coding tools.
+    ** Alpesh shared how he uses link:https://t3.codes[T3 Code^] as a harness that runs on his own machine, and Darshan Rander mentioned the link:https://agentclientprotocol.com[Agent Client Protocol (ACP)^].
+    ** Darshan pointed out that company restrictions make it hard to keep up with new AI tools, and that whoever submits AI-written code must review and own it.
+
+==== Projects Showcased
+
+* Ayush showcased two developer tools he built, and explained formal verification using the link:https://compcert.org[CompCert^] verified C compiler as an example.
+    ** _Rocq Init_ is a Rust CLI that generates a project for the link:https://rocq-prover.org[Rocq^] theorem prover, with templates, logical paths and basic CI. It has about 73 installs.
+    ** _Lilim_ is a C project generator and dependency manager that uses link:https://conan.io[Conan^] or link:https://vcpkg.io[vcpkg^], with options for test frameworks, sanitizers, coverage, `clang-format`, `clang-tidy`, pre-commit hooks and CI.
+    ** Lilim also has a VS Code extension on link:https://open-vsx.org[Open VSX^] and a CLion plugin.
