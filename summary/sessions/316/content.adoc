@@ -23,6 +23,6 @@ Duration: 4 hrs
 ==== Projects Showcased
 
 * Ayush Shukla showcased two developer tools he built, and explained formal verification using the link:https://compcert.org[CompCert^] verified C compiler as an example.
-    ** _Rocq Init_ is a Rust CLI that generates a project for the link:https://en.wikipedia.org/wiki/Rocq[Rocq^] theorem prover, formerly link:https://github.com/HoTT/coq[Coq^], with templates, logical paths and basic CI. It has about 73 installs.
-    ** _Lilim_ is a C{pp} project generator and dependency manager that uses link:https://conan.io[Conan^] or link:https://vcpkg.io[vcpkg^], with options for test frameworks, sanitizers, coverage, `clang-format`, `clang-tidy`, pre-commit hooks and CI.
+    ** link:https://gitlab.com/ayushsshukla/rocqinit[Rocq Init^] is a Rust CLI that generates a project for the link:https://en.wikipedia.org/wiki/Rocq[Rocq^] theorem prover, formerly link:https://github.com/HoTT/coq[Coq^], with templates, logical paths and basic CI. It has about 73 installs.
+    ** link:https://gitlab.com/ayushsshukla/lilim[Lilim^] is a C{pp} project generator and dependency manager that uses link:https://conan.io[Conan^] or link:https://vcpkg.io[vcpkg^], with options for test frameworks, sanitizers, coverage, `clang-format`, `clang-tidy`, pre-commit hooks and CI.
     ** Lilim also has a link:https://open-vsx.org/extension/ayushsshukla/lilim[VS Code extension on Open VSX^] and a CLion plugin.
