@@ -1,506 +1,464 @@
-# AGENTS.md
+# AGENTS.md (v2)
 
-Guidance for AI agents creating or updating OTC CatchUp session summaries in this `summary/` folder.
+Guidance for AI agents writing or editing OTC CatchUp summaries in `summary/sessions/NNN/content.adoc`.
 
-## Scope And Safety
+This guide is based on a read of every existing summary (sessions 005 to 311) and on reviewer feedback left on summary pull requests. When this guide and an old summary disagree, follow this guide.
 
-These instructions apply to every file under `summary/`.
+## 1. The Short Version
 
-For summary-writing tasks, work only on `content.adoc` files and this guide when explicitly asked. Do not create, edit, rewrite, format, rename, or otherwise touch any `attendees.adoc` file unless the user explicitly asks for attendee-file work.
+If you only read one section, read this one.
 
-When using existing summaries as examples, read `content.adoc` files only. Ignore `attendees.adoc` even if it is open in the editor.
+1. A summary is a **record of what was talked about**, not an explanation of the topics and not a transcript.
+2. **One bullet per topic.** Put follow-ups, replies and links as sub-bullets under that topic.
+3. **Collapse back-and-forth.** Never write "A said X. B said Y. Then A replied Z." Write the topic and the outcome.
+4. **Do not explain concepts** the reader can look up. Name the thing, link it, and move on.
+5. **No intro bullet.** No "General introductions", no "X joined for the first time and shared that...".
+6. **Nothing personal.** No family members, relatives' jobs, health, money, visas, salaries, failed interviews, offers to introduce people, or anything said "just within the call".
+7. **Short bullets.** Aim for 10 to 25 words. Split anything over about 40 words.
+8. **Neutral words.** "discussed", not "heated debate". "expressed", not "argued".
+9. **Real link labels.** Use the actual title of the page or video, with `^` at the end and no trailing `/` in the URL.
 
-## What These Summaries Are
+Length is not a problem by itself. A dense, technical four-hour session can be long. Length becomes a problem when it comes from transcript-style turns, added explanations, tangents, or personal detail.
 
-Each `content.adoc` file is a concise AsciiDoc record of one OTC CatchUp session. The summary preserves what was discussed, who brought it up, what projects were shown, and which links/resources are useful later.
+## 2. Scope And Safety
 
-The writing style is:
+-   Write only `content.adoc` unless the user asks for something else.
+-   Do not read, create or edit `attendees.adoc` unless the user explicitly asks for attendee work. Do not use attendee files as style examples.
+-   Do not touch other sessions' files when writing a new summary.
+-   Do not invent facts, names, links, dates, durations or conclusions. If something is unclear in the source, leave it out or ask.
 
--   factual and compact
--   short, crisp, and easy to understand
--   written in simple English with common words
--   speaker-led when the speaker is known
--   community-meeting oriented, not corporate
--   lightly conversational, but not chatty
--   technical when the discussion was technical
--   link-rich when links were shared
--   written for someone who missed the session and wants the useful context
-
-Do not turn a summary into an article, narrative, transcript, minutes with timestamps, or polished marketing recap.
-
-Keep the output focused on technical conversations. Skip non-technical personal chat, life updates, travel talk, jokes, casual banter, and unrelated social discussion unless it directly affects a technical project, community program, event, or career/engineering decision.
-
-## Canonical File Shape
-
-Use AsciiDoc and start with this shape:
+## 3. File Shape
 
 ```adoc
 Date: DD-MM-YYYY
 
-Duration: N hr(s) N min(s)
+Duration: N hrs N mins
 
 ==== Topics Discussed
 
 * ...
+
+==== Projects Showcased
+
+* ...
+
+==== Additional Resources
+
+* ...
 ```
 
-Keep blank lines exactly like the examples:
+### Header
 
--   one blank line after `Date`
--   one blank line after `Duration`
--   one blank line after every `====` heading
--   usually no introductory paragraph before the first bullet
+-   `Date:` is the date of the Saturday the session started on, zero-padded: `Date: 05-09-2026`. A session that runs past midnight still uses the Saturday.
+-   `Duration:` uses `hr`/`hrs` and `min`/`mins`. Use the singular only for 1. Do not zero-pad.
+    -   `Duration: 1 hr 9 mins`
+    -   `Duration: 2 hrs 30 mins`
+    -   `Duration: 3 hrs` (when there are no extra minutes)
+    -   Not `3 hours, 25 minutes`, `03 hrs 09 mins`, `7hrs` or `1 hrs`.
+-   Do not guess a duration. If the source does not give one, ask the user.
+-   Write `Date:` and `Duration:` once each.
 
-Use the date format already used in the folder:
+### Blank lines and whitespace
+
+-   One blank line after `Date`, after `Duration`, and after every heading.
+-   One blank line before each heading after the first.
+-   No blank lines between bullets.
+-   No trailing spaces. End the file with a single newline.
+-   No text between the header and the first heading.
+
+### Headings
+
+Use only these, in this order, and only when they have content:
+
+1. `==== Topics Discussed`: always present.
+2. `==== Projects Showcased`: demos and walkthroughs of things people built.
+3. `==== Additional Resources`: links shared without much discussion.
+
+Old summaries also use `Project Showcased`, `Projects Discussed`, `Show and Tell`, `Additional Links`, `Resources shared` and others. Leave them alone when editing old files, but do not introduce them in new ones. Spell headings exactly: the old typos `Topics Discusssed` and `Topics<TAB>Discussed` are not acceptable.
+
+## 4. Bullets
 
 ```adoc
-Date: 20-11-2021
-Date: 02-05-2026
+* Topic or main point.
+    ** Supporting point, reply, outcome or link.
+        *** Only for a short list inside a sub-point, such as a list of links or tools.
 ```
 
-Use duration wording in the existing style:
+-   Always put a space after the marker: `** He`, not `**He`.
+-   Use one indentation style per file. Four spaces is the default. Tabs are fine if the file already uses them. Never mix the two in one file.
+-   Most topics need zero to three `**` sub-bullets. Use `***` only for lists. Avoid `****`.
+-   Bullets are full sentences ending with a full stop. A bare resource link can skip the full stop.
+
+### Choosing top-level bullets
+
+A top-level bullet is a **topic**, not a chat message. Two good shapes:
+
+**Speaker-led**, when one person brought the topic up:
 
 ```adoc
-Duration: 5 hr
-Duration: 6 hr 50 min
-Duration: 4 hrs 00 mins
-Duration: 2 hr 15 mins
-Duration: 1 hr 36 mins
+* Darshan described an idea for a Docker MCP server that would connect to the Docker daemon rather than just wrap Docker CLI commands.
 ```
 
-Do not invent a duration. If the transcript does not provide one, ask or leave it for the user instead of guessing.
-
-## Section Headings
-
-Use level-four AsciiDoc headings:
+**Topic-led**, when several people took part:
 
 ```adoc
+* The group discussed the fresher job market and AI.
+    ** Bhavesh Kukreja pointed out that freshers now compete with laid off experienced engineers.
+    ** He also shared how he uses AI at his internship to write code and review it with sub-agents.
+```
+
+When one person makes several points on the same topic, make one parent bullet and put the points under it. Do not start three top-level bullets with the same name.
+
+Do not merge unrelated topics just because the same person mentioned them.
+
+### Sub-bullets
+
+Use sub-bullets for:
+
+-   the answer or outcome of a question
+-   a notable contrasting view, in one line
+-   a suggestion someone made
+-   links that belong to the topic
+-   a short list of tools, channels or resources
+
+Inside sub-bullets, use a pronoun for the person named in the parent: `** He suggested...`, not `** Ayush suggested...` again.
+
+## 5. Length And Detail
+
+### Targets
+
+| What                               | Target                                         |
+| ---------------------------------- | ---------------------------------------------- |
+| Words per bullet                   | 10 to 25, split anything over about 40         |
+| Sub-bullets per topic              | 0 to 3 is normal, more only for lists of links |
+| Whole summary, 1 to 2 hour session | about 150 to 350 words                         |
+| Whole summary, 3 to 6 hour session | about 300 to 700 words                         |
+
+These are guides, not limits. A session full of distinct technical topics can go above them. Before you go over, check that every bullet passes the test below.
+
+### The keep test
+
+Keep a sentence only if someone who missed the call would want it to:
+
+-   know the topic came up,
+-   find the tool, project, article or person involved,
+-   know the answer, conclusion or suggestion that came out of it.
+
+Drop it if it only shows **how** the conversation went: who spoke first, who agreed, who asked a follow-up, or exact numbers that were only trivia.
+
+### Do not write transcripts
+
+This is the most common reviewer complaint. Turn-by-turn bullets like the ones below should be collapsed:
+
+```adoc
+* Person 1 said this.
+* Person 2 said that.
+* Then Person 1 said this in reply.
+```
+
+Write the topic once and keep only the result.
+
+Before:
+
+```adoc
+* Kushagra Mehta explained a multi-agent setup that sends a prompt to analyzer, verifier or solver, and finalizer roles.
+    ** The analyzer produces an answer plus a confidence score. If confidence is above 0.5, the next agent uses a cheaper or mid-tier model. It only makes small fixes.
+    ** If confidence is lower, the setup sends the request to a stronger, more expensive model.
+    ** Jaden Furtado said this is mainly a workflow. He said similar behavior could be specified with much less custom code. Kushagra agreed it is closer to a fine-tuned architecture than a novel idea.
+    ** Kushagra said that a model that scores its own answer is unreliable. The model can hallucinate or overrate the result.
+    ** Alpesh Bhagwatkar asked how routing would work when candidate models are close in quality, such as DeepSeek and GLM. Kushagra said the current tiers are far apart. He said near-equivalent models still need more work.
+```
+
+After:
+
+```adoc
+* Kushagra Mehta explained his multi-agent setup that routes a prompt to a cheaper or stronger model based on a confidence score. A paper on it was accepted at a conference.
+    ** The group discussed whether it is mostly a workflow, how reliable self-scoring is, and how routing would work between models of similar quality.
+```
+
+### Do not explain concepts
+
+Record **that** something was discussed. Do not teach it. Readers can follow the link.
+
+Before:
+
+```adoc
+    ** link:https://spring.io/projects/spring-cloud[Spring Cloud^] is an extension of the Spring Boot framework for managing distributed systems and microservices. It ships ready to use patterns for service discovery, load balancing and centralised configuration management. It is not a hosting platform or a cloud provider wrapper.
+```
+
+After:
+
+```adoc
+* Abhi Singh talked about his backend work with link:https://spring.io/projects/spring-boot[Spring Boot^], link:https://spring.io/projects/spring-cloud[Spring Cloud^] and Spring Security.
+```
+
+Exception: if the point of the discussion was a surprising fact or a fix, keep it in one line, because that is the useful outcome:
+
+```adoc
+* Kartik Soneji helped debug a Chrome Extension visibility issue. It turned out to be a CSS `z-index` issue.
+* We learned that the `touch` command is actually meant to change file timestamps, and creating a file is a side effect.
+```
+
+### Compress Q&A
+
+Before:
+
+```adoc
+* Janvi Matani asked whether cybersecurity is still a viable field.
+    ** Alpesh said security work will stay necessary. The entry bar is higher because basic web app pentesting is now heavily automated.
+    ** He treated cybersecurity as a broad study of systems, not a narrow specialty. That study includes websites, databases, APIs, and how AI agents tokenize, prompt, and act.
+    ** For college study, he suggested that the syllabus overlap with current needs:
+        *** agentic engineering
+        *** harness development
+        *** context engineering
+        *** loop or graph-based control of API calls
+```
+
+After:
+
+```adoc
+* Janvi Matani asked whether cybersecurity is still a viable field.
+    ** Alpesh said security work will stay necessary, but the entry bar is higher because basic web app pentesting is now heavily automated.
+    ** He suggested also learning agentic engineering, harness development and context engineering.
+```
+
+## 6. What To Include
+
+Include technical and **tech-adjacent** topics:
+
+-   technologies, tools, languages, papers, talks, articles and videos
+-   questions people asked and the answers they got
+-   debugging sessions and their fix
+-   projects, demos, research and side projects
+-   career and learning topics that affect tech work: internships, interviews in general terms, open source, learning paths, productivity and prioritisation
+-   community items: OTC Talks, events, and changes to the CatchUp itself
+
+Skip:
+
+-   greetings, introductions and "X joined after a long time"
+-   personal life updates, travel, food, fitness, health, sleep details, festivals and birthdays
+-   personal finance, loans, salaries, visas and immigration
+-   general news, politics and gossip with no tech angle
+-   jokes and banter
+-   meta notes about how the summary was produced
+
+If a non-tech thread led to a tech point, keep only the tech point.
+
+## 7. Privacy
+
+The summaries are public. Something that is fine to say in the call may not be fine on the website.
+
+Never include:
+
+-   family members, or where relatives work or study
+-   one person offering to introduce someone to another person
+-   health, disability, mental health, money or legal situations
+-   salaries, compensation, offer amounts or stipends
+-   specific failed interviews, rejections, layoffs or visa outcomes for a named person
+-   internal company names, incidents or details that were not public
+-   anything the speaker said was private or "just between us"
+
+When in doubt, leave it out. Drop the detail and keep the technical point if there is one.
+
+Before:
+
+```adoc
+    ** Alpesh suggested that she talk to railway staff instead of relying only on AI-generated data. He offered to connect her with Ankush Kapoor. Ankush Kapoor's father works at CSTM.
+```
+
+After:
+
+```adoc
+    ** Alpesh suggested talking to railway staff instead of relying only on AI-generated data.
+```
+
+## 8. Voice And Wording
+
+The voice is a community member taking clear notes: plain, factual, a little warm, never corporate and never dramatic.
+
+-   Use simple words and short sentences. Prefer past tense.
+-   Use "we" or "the group" for shared discussion. Use names for individual points.
+-   Avoid "I", "us" in the sense of the author, and "the meeting".
+
+Prefer these verbs:
+
+`talked about`, `shared`, `asked`, `explained`, `discussed`, `showcased`, `demonstrated`, `suggested`, `recommended`, `pointed out`, `mentioned`, `expressed`, `described`, `gave an update on`, `helped debug`
+
+Replace loaded or dramatic wording:
+
+| Avoid                              | Use                      |
+| ---------------------------------- | ------------------------ |
+| heated debate, massive debate      | discussion, debate       |
+| argued, insisted                   | expressed, said          |
+| jumped in to share deeper insights | shared some insights     |
+| the behind-the-scenes story        | his story of building it |
+| the talk naturally evolved into    | the discussion moved to  |
+| clarified in chat                  | clarified                |
+| X's second demo was                | X showed                 |
+
+Never use:
+
+-   generic AI openings: `The session covered a wide range of topics`, `The conversation began with an exploration of`
+-   filler: `A discussion ensued`, `There was a mention of`, `raising questions about`
+-   corporate words: `leveraged`, `robust`, `deep dive`, `cutting-edge`, `synergy`, `ecosystem` (unless it is a product's own word)
+-   em dashes. Use a comma, a full stop or a spaced hyphen (`a - b`)
+-   emojis, all caps for emphasis, `lol`
+-   moralising, praise, or your own opinions ("an excellent talk", "a crucial lesson")
+-   trailing filler clauses like "which he had not dug into despite seeing them daily"
+
+## 9. Names
+
+-   Use the name as the person uses it. Full name on first mention when known, then first name or pronoun.
+-   Spell names the same way throughout the file. Fix misspellings everywhere.
+-   If two people share a first name, tell them apart with a surname or initial: `Ayush More` and `Ayush S`. Do not write `Ayush (not Ayush More)`.
+-   Profile links on names are optional. Recent summaries use plain names. If you add a profile link, add it on the first mention only.
+-   Do not use the old Zulip style `@*Name*`.
+-   If you do not know who said something, use `We talked about...` or `The group discussed...`. Do not invent a name.
+-   Do not name someone only because they pasted a link. If the point is just the link, list the link.
+
+## 10. Links
+
+### Syntax
+
+```adoc
+link:https://example.com/page[Readable Title^]
+```
+
+-   Always `link:URL[Label^]`. Not a bare `https://...[Label]`, not Markdown, not a raw URL.
+-   The `^` goes at the end of the label: `[OpenBao^]`, not `[^OpenBao]`.
+-   Remove the trailing `/` from URLs: `https://www.langchain.com`, not `https://www.langchain.com/`. Keep it only if removing it breaks the link.
+-   Remove tracking parameters such as `si=`, `is=`, `utm_*`, `ref=` and `fbclid=`. Keep parameters that change the page, such as `v=`, `list=` and `t=`.
+-   Unwrap redirect links such as `google.com/url?...` and link the real target.
+-   Link to the main page of a project, not a deep link to a file or line, unless the discussion was about that file.
+
+### Labels
+
+-   Use the real title of the page, article or video. Never `Link`, `this`, `video`, `Article`, `Shared YouTube Video 1`, `Read more` or a bare ID like `arXiv:2512.24601`.
+-   For YouTube videos, use `Title (by Channel)`: `[The Most Ambiguous Concept in Computer Science (by Core Dumped)^]`. If the title already names the speaker or channel, as conference talks often do, keep the title as it is.
+-   Make sure the label matches what the link actually points to.
+-   Do not put who shared it, `(OTC chat)` or similar tags inside the label.
+-   Use a spaced hyphen as a separator in labels: `[Hacker News - IPv8^]`, `[AutoTriage - GitHub^]`.
+-   For tools and products, the product name is the label: `link:https://godbolt.org[Compiler Explorer^]`.
+
+### Placement
+
+-   If a tool, project or resource is named in a bullet and its link is known, link it inline there, on its first mention in the file.
+-   Links that support a topic go as sub-bullets under that topic.
+-   Only links shared with little or no discussion go under `==== Additional Resources`, as a plain list with no names and no commentary.
+-   Never put the same link in two places. Never add a duplicate, archive copy or mirror of a link that is already there.
+-   Skip links that add nothing: personal dotfiles, university home pages, off-topic news, or this repository's own pull requests.
+
+```adoc
+==== Additional Resources
+
+* link:https://missing.csail.mit.edu[The Missing Semester of Your CS Education^]
+* link:https://www.youtube.com/watch?v=BVVNtG5dgks[Matt Godbolt: Advanced Skylake Deep Dive^]
+```
+
+## 11. Technical Terms
+
+-   Use the official spelling and casing: `NVIDIA`, `LiveKit`, `PostgreSQL`, `JavaScript`, `GitHub`, `macOS`.
+-   Expand a domain-specific abbreviation once, then use the short form: `Vulnerability Assessment and Penetration Testing (VAPT)`, then `VAPT`. Do not expand very common ones like `API`, `CPU` or `AI`, and do not invent an expansion.
+-   Put commands, code, file names, flags and config keys in backticks: `` `pm2 restart <name>` ``, `` `printf` ``, `` `Ctrl+F` ``, `` `manifest.json` ``.
+-   Escape AsciiDoc where needed: `C{pp}` for C++, and `+...+` around text that AsciiDoc would otherwise format.
+-   Fix obvious typos from the transcript, such as product names misheard by a speech-to-text tool. If you cannot tell what was meant, leave the term out.
+
+## 12. Projects Showcased
+
+Use this section when someone demoed or walked through something they built. A project that was only mentioned stays under Topics Discussed.
+
+```adoc
+==== Projects Showcased
+
+* Jia showcased _Algorific_, a tool for visualizing data structures and algorithms.
+    ** It is built using React and link:https://d3js.org[D3.js^].
+    ** link:https://github.com/Jia2005/Algorific[Algorific - GitHub^]
+```
+
+-   One sentence for what it is and who built it. Put the project name in italics (`_Name_`) or link it.
+-   At most one line for the stack, one line for notable feedback, and the repository or demo links.
+-   Credit everyone who built it.
+-   Do not write a step-by-step walkthrough of the demo.
+
+## 13. Special Sessions
+
+**OTC Talks.** When an OTC Talk happened before the CatchUp, start Topics Discussed with:
+
+```adoc
+* OTC Talks #13 took place, followed by the weekly catch-up session.
+    ** link:https://talks.ourtech.community/13[Talk Title^]
+```
+
+**No one attended.** Ask the user how to handle it. Do not write filler content.
+
+**No screenshot.** If the user says no meet screenshot was taken, the session's `config` file needs `catchup_config_noimage=1`. Only touch `config` if the user asks you to.
+
+## 14. Workflow
+
+1. Read the whole transcript or chat before writing.
+2. Get the date and duration. Ask if either is missing.
+3. List the distinct topics. Merge repeats and things that came up more than once.
+4. Remove everything that fails sections 6 and 7.
+5. Write one bullet per topic, with up to three sub-bullets for outcomes and links.
+6. Move demos to Projects Showcased and unattached links to Additional Resources.
+7. Fill in links and fix every label, `^`, trailing slash and tracking parameter.
+8. Run the checks in section 15.
+9. Re-read it once as someone who missed the call. Cut anything that does not help them.
+
+## 15. Final Checks
+
+Before you finish, confirm every item:
+
+-   [ ] No intro bullet, no greetings, no text before the first heading.
+-   [ ] No turn-by-turn "A said, B said, A replied" bullets.
+-   [ ] No concept explanations that the reader could look up.
+-   [ ] No family, money, health, visa, salary, introductions or other personal detail.
+-   [ ] No bullet over about 40 words. No more than three sub-bullets on a topic unless it is a link list.
+-   [ ] Every follow-up is nested under its parent topic.
+-   [ ] Neutral wording, no em dashes, no emojis.
+-   [ ] Names spelled consistently. Same-name people told apart.
+-   [ ] Every link is `link:URL[Real Title^]`, with no trailing `/` and no tracking parameters.
+-   [ ] No duplicated links. Inline links are used where the tool is named.
+-   [ ] `Date` and `Duration` in the right format. Only approved headings.
+-   [ ] Space after every bullet marker, one indentation style, no extra blank lines.
+
+Quick checks to run from the repository root (replace `NNN`):
+
+```sh
+f=summary/sessions/NNN/content.adoc
+wc -w "$f"                                       # overall length
+rg -n '—' "$f"                                   # em dashes
+rg -n '/\[' "$f"                                 # trailing slash before a label
+rg -n '\[\^' "$f"                                # ^ at the start of a label
+rg -n '[?&](si|is|utm_[a-z]+|ref|fbclid)=' "$f"  # tracking parameters
+rg -n '^\s*\*+[^* ]' "$f"                        # missing space after a bullet marker
+rg -n '(^|[^:])https?://[^ ]*\[' "$f"            # links missing the link: prefix
+rg -n '^ *\t|^\t+ ' "$f"                         # mixed tabs and spaces
+awk '{ if (NF > 40) print FILENAME":"NR": "NF" words" }' "$f"   # long bullets
+```
+
+## 16. A Complete Example
+
+This is the target style. It is short, nested, linked, and records what happened without explaining or transcribing it.
+
+```adoc
+Date: 26-09-2026
+
+Duration: 1 hr 10 mins
+
 ==== Topics Discussed
-==== Projects Showcased
-==== Projects Discussed
-==== Show and Tell
-==== Additional Resources
-```
 
-For new summaries, prefer:
-
-1. `==== Topics Discussed`
-2. `==== Projects Showcased` when there are demos or project walkthroughs
-3. `==== Additional Resources` when there are standalone links with little discussion
-4. `==== Show and Tell` only when the session clearly used that format
-
-Historical files contain variants such as `Project Showcased`, `Resources shared`, `Past 3AM talks`, `Debates`, `Communities`, `OTC's Web Site!`, and `Moving from Zulip to Telegram`. Preserve these when editing old summaries, but do not introduce unusual headings in new summaries unless the source material clearly needs them.
-
-## Bullet Syntax
-
-Use unordered AsciiDoc bullets.
-
-```adoc
-* Main discussion point.
-    ** Detail, explanation, resource, opinion, or follow-up.
-        *** Deeper resource, sub-detail, or item in a list.
-            **** Rare deeper detail.
-```
-
-The existing files use both spaces and tabs for indentation. For new summaries, use spaces consistently:
-
--   `*` for main discussion threads
--   `    **` for supporting details
--   `        ***` for lists/resources inside a detail
--   `            ****` only when the source truly has a fourth level
-
-Do not over-nest. Most summaries need only `*` and `**`.
-
-## How To Choose Top-Level Bullets
-
-Use one top-level bullet per meaningful discussion thread, not one bullet per chat message.
-
-Good top-level bullets:
-
-```adoc
-* link:https://twitter.com/harshgkapadia[Harsh Kapadia^] shared videos about Google Gemini AI.
-* We talked about why we should learn networking.
-* A discussion took place on large vs small pull requests, covering trade-offs between single large PRs and multiple smaller PRs.
-* Nirmal asked Jaden about firewalls.
-* Harsh Kapadia shared his recent work.
-```
-
-Use nested bullets for:
-
--   explanations
--   links/resources attached to the topic
--   responses from other people
--   lists of technologies, books, talks, courses, or tools
--   project features and implementation details
--   pros/cons or trade-offs
-
-When a topic is only a list of links someone shared, make the top-level bullet the speaker/action and nest the links:
-
-```adoc
-* Harsh Kapadia shared
-    ** link:https://www.youtube.com/watch?v=example[Video title^]
-    ** link:https://github.com/example/project[Project repository^]
-```
-
-When the topic itself is a concept, title the bullet with the concept and explain inside:
-
-```adoc
-* Cache coherency and the MESI Protocol
-    ** Anil Harwani explained what cache hierarchy, cache coherency and the MESI Protocol are and how they fit together.
-    ** link:https://en.wikipedia.org/wiki/MESI_protocol[MESI Protocol^]
-```
-
-## Voice And Tone
-
-The voice is plain meeting-summary prose. It should sound like a human community maintainer taking useful notes.
-
-Write short sentences. Prefer easy words over complex words. If a sentence becomes long, split it or move details into nested bullets.
-
-Prefer wording like:
-
--   `talked about`
--   `shared`
--   `asked`
--   `explained`
--   `discussed`
--   `showcased`
--   `demonstrated`
--   `suggested`
--   `recommended`
--   `pointed out`
--   `clarified`
--   `mentioned`
--   `gave an update on`
--   `walked through`
--   `asked for help with`
--   `asked for suggestions on`
--   `the group discussed`
--   `we talked about`
-
-Examples in the target style:
-
-```adoc
-* link:https://twitter.com/DhiruCodes[Dheeraj Lalwani^] asked what it means to run an application or a server "as a service" and how to restart a link:https://nodejs.org[Node.js^] server which is running as a process.
-    ** link:https://pm2.keymetrics.io[PM2 - A process manager for Node.js^] is a daemon process manager that helps manage and keep applications online.
-    ** Command to restart a service: `pm2 restart <application name>`
-```
-
-```adoc
-* Nabeel discussed his workflow with AI-assisted development and how he leverages AI tools for coding while still considering himself an engineer.
-    ** He emphasized that strong fundamentals (logic, system design, and language understanding) are essential when using AI, and that this should not be confused with "vibe coding."
-```
-
-Avoid:
-
--   generic AI openings like `The meeting covered a wide range of topics`
--   corporate phrases like `leveraged`, `robust ecosystem`, `deep dive`, `cutting-edge`, `synergies`
--   difficult words when a simple word works
--   long paragraphs or long multi-clause bullets
--   em dashes
--   hype unless the source itself is hype or the existing community tone calls for it
--   moralizing or adding your own opinion
--   summary conclusions not present in the transcript
--   transcript-like play-by-play
--   rewriting casual community notes as formal board minutes
-
-## Level Of Detail
-
-The summaries are compact, but they do not remove useful technical context. Preserve the idea, the reason it mattered, and the useful references.
-
-Include:
-
--   the speaker, when known
--   the topic, tool, technology, project, article, talk, book, or course
--   short explanations of technical terms when the session explained them
--   resource links that were shared
--   trade-offs and conclusions when the group reached them
--   notable warnings, gotchas, or caveats
--   project features, stack, links, and feedback
--   meaningful disagreements, if they shaped the discussion
-
-Omit:
-
--   non-technical conversation unless it is needed to understand a technical, community, event, or career point
--   filler banter
--   repeated acknowledgements
--   greetings beyond `General introductions.` when appropriate
--   every small conversational turn
--   uncertain guesses
--   private/sensitive details not meant for a public summary
--   attendee metadata
--   timestamps
-
-When source material repeats itself, merge repeated turns into one clear bullet.
-
-## Handling Casual Language
-
-Early summaries sometimes include casual community tone like `lol`, `really nice project`, `crazy amazing`, emojis, or brief celebratory notes. Preserve this only when editing an old file that already uses it or when the moment is clearly celebratory.
-
-For new summaries, be warmer than corporate notes but more controlled than chat:
-
-```adoc
-* Rishit Dagli shared his research paper link:https://arxiv.org/abs/2304.05350[Astroformer: More Data Might Not be All You Need for Classification^] that got published.
-```
-
-Do not add emojis unless they are already in the source or the existing session summary style clearly uses them for that moment.
-
-## Speaker Names
-
-Use the best known human name from the source. Full names are preferred when available.
-
-Modern summaries often use plain names:
-
-```adoc
-* Harsh Kapadia shared ...
-* Nirmal asked ...
-* Jia showcased ...
-```
-
-When a speaker profile link is known or already present nearby, use the AsciiDoc external link style:
-
-```adoc
-link:https://twitter.com/harshgkapadia[Harsh Kapadia^]
-link:https://linkedin.com/in/krishna-gadia[Krishna Gadia^]
-```
-
-Older summaries use Zulip-style mentions such as `@*Harsh Kapadia*`. Do not introduce that style in new summaries. Do not rewrite old mentions just to modernize them unless the user asks for cleanup.
-
-If the speaker is unclear, use group phrasing:
-
-```adoc
-* We talked about ...
-* The group discussed ...
-* A discussion took place on ...
-* Several people shared opinions on ...
-```
-
-Do not invent speaker names.
-
-## Links
-
-Prefer AsciiDoc link syntax:
-
-```adoc
-link:https://example.com[Readable label^]
-```
-
-Use the trailing `^` in link labels for new external links:
-
-```adoc
-link:https://missing.csail.mit.edu[The Missing Semester of Your CS Education^]
-link:https://github.com/HarshKapadia2/dotfiles[His dotfiles^]
-```
-
-Use readable labels, not raw URLs, unless the URL itself is the meaningful label.
-
-Remove trailing slashes from links when the slash is not needed. For example, use `https://www.hackthebox.com`, not `https://www.hackthebox.com/`. Keep a trailing slash only if removing it would change the URL or break a path/query.
-
-Good:
-
-```adoc
-* link:https://github.com/Jia2005/Algorific[Algorific^]
-* link:https://www.youtube.com/watch?v=g2hiVp6oPZc[Writing a Text Editor - Computerphile^]
-```
-
-Acceptable when the raw domain is the product:
-
-```adoc
-* link:https://metatags.io[Meta Tags Toolkit^]
-* link:https://cpu.land[Putting the "You" in CPU^]
-```
-
-Place links where they belong:
-
--   inline when the link is part of a sentence
--   nested under the topic when it supports that topic
--   under `==== Additional Resources` when it was shared without much discussion
-
-Do not duplicate the same link in both the topic and `Additional Resources`.
-
-If a platform, tool, project, article, course, or resource is mentioned in a summary point and its link is available, put the link in that summary point instead of leaving it in `Additional Resources`.
-
-Good:
-
-```adoc
-* We talked about practicing cybersecurity on link:https://www.hackthebox.com[Hack The Box^].
-```
-
-Avoid:
-
-```adoc
-* We talked about practicing cybersecurity on Hack The Box.
+* Ayush More and Yashika Badaya talked about open source contributions as a way to get hired, with link:https://appwrite.io[Appwrite^] as an example of a company that hired a contributor.
+    ** Ayush suggested building proof of work through meaningful merged PRs first, and then reaching out to the company.
+    ** He shared that he contributes to link:https://pipecd.dev[PipeCD^], mostly on documentation and the contributing experience.
+* The group discussed the fresher job market and AI.
+    ** Bhavesh Kukreja pointed out that freshers now compete with laid off experienced engineers, and companies prefer hires they do not need to train.
+    ** He also shared how he uses AI at his internship: Claude writes most of the code, and he runs sub-agents to find security and performance issues.
+* We talked about learning computer systems from the lower levels up, including filesystems, PCIe and interrupts.
+    ** Harsh recommended hands-on exercises such as building Git or Redis with link:https://codecrafters.io[CodeCrafters^], and writing an HTTP server in C.
+    ** Darshan suggested building a tool that explains low-level concepts, inspired by link:https://cpu.land[Putting the "You" in CPU^].
 
 ==== Additional Resources
 
-* link:https://www.hackthebox.com[Hack The Box^]
+* link:https://missing.csail.mit.edu[The Missing Semester of Your CS Education^]
 ```
-
-Do not write a person's name just because they shared a link. If the point is only a resource, list the resource. If the person explained or discussed the topic, mention the person for that discussion and attach the link to the topic.
-
-## Technical Terms And Code
-
-Preserve exact technical names, capitalization, command names, filenames, protocols, products, and acronyms.
-
-Use backticks for:
-
--   commands: `pm2 restart <application name>`
--   config keys: `PS1`
--   symbols: `bind()`
--   filenames: `manifest.json`
--   shell literals: `!`, `?`, `+n`
--   code snippets: `while(1)`, `sleep()`
-
-Use AsciiDoc escaping where needed:
-
-```adoc
-C{pp}
-I^2^C
-```
-
-Expand acronyms when the source or context clearly gives the expansion:
-
-```adoc
-Artificial General Intelligence (AGI)
-Large Language Models (LLMs)
-Cyclic Redundancy Check (CRC)
-OffSec Web Expert (OSWE)
-```
-
-Do not invent expansions.
-
-If a transcript contains a wrong spelling or typo and the intended technical term is obvious, fix it in the summary. If unsure, preserve the source wording or avoid the term.
-
-## Projects Sections
-
-Use `==== Projects Showcased` for demos, project walkthroughs, portfolio reviews, app updates, hackathon projects, research implementations, hardware demos, and tools people built.
-
-Typical shape:
-
-```adoc
-==== Projects Showcased
-
-* Name showcased _Project Name_, a short description of what it does.
-    ** It was built using link:https://example.com[Technology^], Python and SQLite.
-    ** link:https://github.com/example/project[GitHub repository^]
-    ** link:https://example.com[Web app^]
-```
-
-Use italics with underscores for project names when the existing style does so:
-
-```adoc
-_Heartry_
-_Git Graph_
-_Weebo_
-```
-
-If only one project is briefly mentioned and there is no real showcase, keep it under `==== Topics Discussed`.
-
-Use `==== Projects Discussed` only when the session is more about ideas, feedback, or ongoing projects than live demos.
-
-Use `==== Show and Tell` when the session explicitly has that flavor or a file already uses it.
-
-## Additional Resources
-
-Use `==== Additional Resources` for newer summaries where links were shared without detailed discussion.
-
-Keep the section simple:
-
-```adoc
-==== Additional Resources
-
-* link:https://www.youtube.com/playlist?list=example[Course or playlist title^]
-* link:https://github.com/example/project[Project GitHub repo^]
-```
-
-Do not add commentary to every link unless the source provided context. Resource-only sections should remain skimmable.
-
-If a resource clearly belongs to a parent topic, keep it nested under that topic instead of moving it to `Additional Resources`.
-
-Do not include the name of the person who shared a link in `Additional Resources`. The section should contain resources, not attribution.
-
-## Grouping And Ordering
-
-Preserve the rough flow of the session, but prioritize clarity. It is fine to group related chat turns together when the transcript jumps around.
-
-Use these grouping patterns:
-
--   one topic with multiple related resources
--   one speaker sharing several links
--   one concept explained with nested details
--   one project with its stack and links
--   one broad discussion with several sub-opinions
-
-Do not split one coherent topic into five separate bullets just because five messages were sent.
-
-Do not combine unrelated topics just because the same person mentioned them.
-
-## Common Summary Patterns
-
-Question and answer:
-
-```adoc
-* Dheeraj Lalwani asked what it means to run an application or a server "as a service".
-    ** Jaden Furtado replied that it is used to make servers run as background processes and keep applications online.
-```
-
-Shared resources:
-
-```adoc
-* Harsh Kapadia shared
-    ** link:https://missing.csail.mit.edu[The Missing Semester of Your CS Education^]
-    ** link:https://github.com/HarshKapadia2/dotfiles[His dotfiles^]
-```
-
-Concept discussion:
-
-```adoc
-* We talked about link:https://en.wikipedia.org/wiki/Transmission_Control_Protocol[TCP^] and link:https://www.cloudflare.com/learning/ddos/glossary/user-datagram-protocol-udp[UDP^].
-    ** We talked about checksums, CRCs, parity checks and how hashing provides integrity checks.
-```
-
-Project showcase:
-
-```adoc
-* Jia showcased _Algorific_, a tool for visualizing Data Structures and Algorithms.
-    ** link:https://github.com/Jia2005/Algorific[Algorific^]
-```
-
-Trade-off discussion:
-
-```adoc
-* A discussion took place on large vs small pull requests, covering trade-offs between single large PRs and multiple smaller PRs, along with different team practices.
-```
-
-## Creating A New Summary From Transcript Or Chat History
-
-Follow this workflow:
-
-1. Read the source transcript/chat history fully enough to understand the session.
-2. Identify date and duration.
-3. Extract the main discussion threads.
-4. Attribute speakers where known.
-5. Merge repeated messages into concise bullets.
-6. Keep useful technical explanations as nested bullets.
-7. Attach links to the topic they belong to.
-8. Move demos/builds to `==== Projects Showcased` when appropriate.
-9. Move standalone links to `==== Additional Resources` when appropriate.
-10. Remove non-technical conversation.
-11. Check AsciiDoc syntax, link labels, code formatting, project names, acronyms, names, and trailing slashes in links.
-12. Re-read for skimmability and remove filler.
-
-The finished summary should feel like it belongs beside the existing `content.adoc` files: concise, direct, technically useful, and faithful to the session.
-
-## Hard Rules
-
--   Do not touch `attendees.adoc` files.
--   Do not invent facts, names, links, dates, durations, or conclusions.
--   Do not include attendee lists in `content.adoc`.
--   Do not expose private details unless clearly intended for the public summary.
--   Do not use Markdown link syntax in new summaries; use AsciiDoc link syntax.
--   Do not add a generic overview paragraph.
--   Do not over-polish the community voice into corporate prose.
--   Do not leave raw transcript fragments when they can be summarized clearly.
--   Do not include non-technical conversation.
--   Do not use em dashes.
--   Do not write the name of the person who shared a link when the point is only that a link was shared.
--   Do not keep unnecessary trailing slashes in links.
