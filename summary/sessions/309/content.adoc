@@ -33,7 +33,7 @@ Duration: 4 hrs
     ** It simulates the agent's output and shows a heat map of which parts of the prompt influenced it, which helps find contradicting instructions.
     ** Harsh Khatri compared it to agent evals and harness engineering, and Rishit pointed out it is similar in spirit to sparse autoencoders.
     ** Kumar added burst limits with a paid option for higher usage to handle the traffic.
-* Harsh Kapadia showcased CPU benchmarks he wrote in C to learn how systems work, and plans to give a talk on them in Mumbai in December.
+* Harsh Kapadia showcased CPU benchmarks he wrote in C to learn how systems work, and plans to give a talk on them.
     ** He showed a core-to-core latency test inspired by link:https://github.com/nviennot/core-to-core-latency[core-to-core-latency - GitHub^], and a random pointer chase that reveals L1, L2 and L3 cache sizes.
     ** He also walked through link:https://www.cs.virginia.edu/stream[STREAM^], the standard memory bandwidth benchmark, and its copy, scale, add and triad kernels.
     ** We learned that "kernel" in STREAM just means a small piece of benchmark code, not an OS or GPU kernel.
