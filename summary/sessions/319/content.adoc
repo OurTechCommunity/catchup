@@ -1,0 +1,23 @@
+Date: 19-12-2026
+
+Duration: 54 mins
+
+==== Topics Discussed
+
+* Nirmal talked about a visual AI coding product that is in beta, with developers as the current user base.
+    ** Alpesh Bhagwatkar asked about the business model and suggested newer developers might be a stronger audience.
+    ** Shafin Mirkar asked about token usage, and Nirmal said the current focus is benchmark improvement.
+* Aman Ahuja and Alpesh talked about link:https://adventofcode.com[Advent of Code^].
+    ** Aman said solving the problems in C was harder than in Python because of input handling.
+    ** Alpesh shared link:https://www.youtube.com/playlist?list=PLN7owJBX-Fcc[Advent of Microarchitecture 2026 (by Matt Godbolt)^].
+    ** The group also talked about link:https://www.devmaxx.dev/advent[Advent of System Design^], including rate limiting and caching.
+* Darshan Rander said AI tools led him to work on too many tasks at once, and that weak planning left work unfinished.
+* Shafin talked about learning how computers work from digital logic, transistors and silicon.
+* Alpesh talked about bug bounty work, including slow verification and payment that depends on the program.
+    ** He said he reports mainly to programs known to pay, and that duplicate findings are common.
+* Shafin asked how AI harnesses work, and Alpesh described a security harness he is building.
+    ** He talked about agent memory, tool use, and agent communication through the link:https://agentclientprotocol.com[Agent Client Protocol (ACP)^] and A2A.
+    ** He compared public harnesses such as Artex and Decepticon, and pointed out verification cost, token use and browser fingerprinting.
+    ** He also mentioned papers on vulnerability verification, and an NVIDIA approach where one agent manages context for another.
+* Alpesh talked about offensive-security hardware such as link:https://flipperzero.one[Flipper Zero^] and Wi-Fi Pineapple.
+    ** He pointed out that antenna design affects which frequencies a device can cover.
