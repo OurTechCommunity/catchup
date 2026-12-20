@@ -1,0 +1,11 @@
+Date: 12-12-2026
+
+Duration: 4 hrs
+
+==== Topics Discussed
+
+* link:https://meetup.ourtech.community/6[OTC Meetup #6^] took place which featured talks followed by networking session.
+    ** Linux Kernel Contribution Workflow by link:https://ninadnaik.me[Ninad Naik^]
+    ** Cache Me If You Can by link:https://www.linkedin.com/in/pranav-dani[Pranav Dani^]
+    ** Beyond the Screen: Flutter Meets Meta Smart Glasses by link:https://www.linkedin.com/in/prashantrdalai[Prashant Dalai^]
+    ** Networking session gave attendees an opportunity to connect and exchange ideas with fellow community members.
