@@ -9,7 +9,8 @@ Duration: 40 mins
     ** Shafin Mirkar asked about token usage, and Nirmal said the current focus is benchmark improvement.
 * Aman Ahuja and Alpesh talked about link:https://adventofcode.com[Advent of Code^].
     ** Aman said solving the problems in C was harder than in Python because of input handling.
-    ** Alpesh mentioned a microarchitecture playlist by Matt Godbolt, and system design topics such as rate limiting and caching also came up.
+    ** Alpesh shared link:https://www.youtube.com/playlist?list=PLN7owJBX-Fcc[Advent of Microarchitecture 2026 (by Matt Godbolt)^].
+    ** The group also talked about link:https://www.devmaxx.dev/advent[Advent of System Design^], including rate limiting and caching.
 * Darshan Rander said AI tools led him to work on too many tasks at once, and that weak planning left work unfinished.
 * Shafin talked about learning how computers work from digital logic, transistors and silicon.
     ** Aman asked whether Pranav's presentation slides were uploaded, and Alpesh said the latest version was not available yet.
